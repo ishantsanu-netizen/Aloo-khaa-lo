@@ -130,8 +130,7 @@ namespace Nexoria.World
                         Mathf.Sin(angle) * 1.8f + noiseOffset.y + t * 0.7f);
 
                     float radialNoise = (noise - 0.5f) * 2f * irregularity;
-                    float localRadius = Mathf.Max(1f, radius * ringProfile
-                        + radialNoise * (0.25f + ringProfile));
+                    float localRadius = Mathf.Max(0f, (radius + radialNoise) * ringProfile);
 
                     float x = Mathf.Cos(angle) * localRadius * (1f - t)
                         + peakShiftX * t;
@@ -139,7 +138,7 @@ namespace Nexoria.World
                         + peakShiftZ * t;
                     float y = mountainHeight * t
                         + summitBulge * mountainHeight
-                        + (noise - 0.5f) * irregularity * 0.35f;
+                        + (noise - 0.5f) * irregularity * 0.35f * (1f - t);
 
                     int vertexIndex = 1 + (ring - 1) * radialSegments + segment;
                     vertices[vertexIndex] = new Vector3(x, y, z);
@@ -155,8 +154,8 @@ namespace Nexoria.World
             {
                 int next = (segment + 1) % radialSegments;
                 triangles[triangleIndex++] = 0;
-                triangles[triangleIndex++] = 1 + next;
                 triangles[triangleIndex++] = 1 + segment;
+                triangles[triangleIndex++] = 1 + next;
             }
 
             for (int ring = 1; ring < verticalRings; ring++)
@@ -173,11 +172,11 @@ namespace Nexoria.World
                     int d = outerStart + next;
 
                     triangles[triangleIndex++] = a;
-                    triangles[triangleIndex++] = b;
                     triangles[triangleIndex++] = c;
                     triangles[triangleIndex++] = b;
+                    triangles[triangleIndex++] = b;
+                    triangles[triangleIndex++] = c;
                     triangles[triangleIndex++] = d;
-                    triangles[triangleIndex++] = c;
                 }
             }
 
