@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace Nexoria.World
@@ -28,6 +29,7 @@ namespace Nexoria.World
         [SerializeField] private bool generateColliders = true;
 
         private Transform generatedRoot;
+        private readonly List<Mesh> generatedMeshes = new List<Mesh>();
 
         [ContextMenu("Rebuild Mountain Masses")]
         public void Rebuild()
@@ -88,6 +90,7 @@ namespace Nexoria.World
             Mesh mesh = BuildMountainMesh(radiusScale, heightScale, mountainSeed);
             mesh.name = "Aurelis_Mountain_" + (index + 1).ToString("00");
             filter.sharedMesh = mesh;
+            generatedMeshes.Add(mesh);
 
             if (generateColliders)
             {
@@ -200,13 +203,26 @@ namespace Nexoria.World
         private void ClearGenerated()
         {
             Transform existing = transform.Find("Generated_Mountain_Masses");
-            if (existing == null) return;
+            if (existing != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(existing.gameObject);
+                else
+                    DestroyImmediate(existing.gameObject);
+            }
 
-            if (Application.isPlaying)
-                Destroy(existing.gameObject);
-            else
-                DestroyImmediate(existing.gameObject);
+            for (int i = 0; i < generatedMeshes.Count; i++)
+            {
+                Mesh mesh = generatedMeshes[i];
+                if (mesh == null) continue;
 
+                if (Application.isPlaying)
+                    Destroy(mesh);
+                else
+                    DestroyImmediate(mesh);
+            }
+
+            generatedMeshes.Clear();
             generatedRoot = null;
         }
     }
