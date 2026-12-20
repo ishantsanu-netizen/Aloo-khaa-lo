@@ -135,7 +135,7 @@ namespace Nexoria.World
             bool hasOpening = run.leaveOpening && openingB - openingA > 0.015f;
 
             // Posts are placed at each section boundary, except those inside
-            // the intentional route opening. The two opening-edge posts remain.
+            // the intentional route opening. The nearest section posts frame the gap.
             for (int i = 0; i <= sections; i++)
             {
                 float t = i / (float)sections;
