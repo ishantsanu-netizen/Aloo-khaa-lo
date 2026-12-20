@@ -212,7 +212,7 @@ namespace Nexoria.World
             marker.transform.localScale = new Vector3(markerSize, markerHeight, markerSize);
 
             Collider markerCollider = marker.GetComponent<Collider>();
-            if (markerCollider != null) Destroy(markerCollider);
+            if (markerCollider != null) markerCollider.enabled = false;
         }
 
         private static void AddUpwardTriangle(
