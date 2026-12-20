@@ -13,8 +13,8 @@ namespace Nexoria.Combat
         [SerializeField, Min(1f)]
         private float maximumHealth = 100f;
 
-        [SerializeField]
-        private bool startAtFullHealth = true;
+        [SerializeField, Min(0f)]
+        private float startingHealth = 100f;
 
         [SerializeField]
         private bool isInvulnerable;
@@ -37,7 +37,7 @@ namespace Nexoria.Combat
         private void Awake()
         {
             maximumHealth = Mathf.Max(1f, maximumHealth);
-            currentHealth = startAtFullHealth ? maximumHealth : Mathf.Clamp(currentHealth, 0f, maximumHealth);
+            currentHealth = Mathf.Clamp(startingHealth, 0f, maximumHealth);
             isDefeated = currentHealth <= 0f;
         }
 
