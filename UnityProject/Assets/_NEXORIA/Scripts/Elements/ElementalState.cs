@@ -10,16 +10,19 @@ namespace Nexoria.Elements
     public sealed class ElementalState : MonoBehaviour
     {
         [SerializeField]
-        private ElementType? currentElement;
+        private bool hasCurrentElement;
+
+        [SerializeField]
+        private ElementType currentElement;
 
         public bool HasElement
         {
-            get { return currentElement.HasValue; }
+            get { return hasCurrentElement; }
         }
 
         public ElementType? CurrentElement
         {
-            get { return currentElement; }
+            get { return hasCurrentElement ? (ElementType?)currentElement : null; }
         }
 
         /// <summary>
@@ -28,10 +31,10 @@ namespace Nexoria.Elements
         /// </summary>
         public ElementReactionType EvaluateIncoming(ElementType incomingElement)
         {
-            if (!currentElement.HasValue)
+            if (!hasCurrentElement)
                 return ElementReactionType.None;
 
-            return ElementReaction.Get(currentElement.Value, incomingElement);
+            return ElementReaction.Get(currentElement, incomingElement);
         }
 
         /// <summary>
@@ -41,11 +44,12 @@ namespace Nexoria.Elements
         public void SetCurrentElement(ElementType element)
         {
             currentElement = element;
+            hasCurrentElement = true;
         }
 
         public void ClearElement()
         {
-            currentElement = null;
+            hasCurrentElement = false;
         }
     }
 }
