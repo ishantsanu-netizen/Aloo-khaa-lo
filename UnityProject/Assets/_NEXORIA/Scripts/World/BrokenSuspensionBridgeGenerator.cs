@@ -63,9 +63,6 @@ namespace Nexoria.World
 
             Vector3 forward = direction.normalized;
             Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
-            Vector3 deckStart = startPoint;
-            Vector3 deckEnd = endPoint;
-
             MeshAccumulator builder = new MeshAccumulator();
             System.Random random = new System.Random(seed);
 
@@ -270,8 +267,8 @@ namespace Nexoria.World
                         int b = start + i * sides + next;
                         int c = start + (i + 1) * sides + s;
                         int d = start + (i + 1) * sides + next;
-                        triangles.Add(a); triangles.Add(c); triangles.Add(b);
-                        triangles.Add(b); triangles.Add(c); triangles.Add(d);
+                        triangles.Add(a); triangles.Add(b); triangles.Add(c);
+                        triangles.Add(b); triangles.Add(d); triangles.Add(c);
                     }
                 }
             }
