@@ -114,8 +114,8 @@ namespace Nexoria.World
             {
                 int next = (segment + 1) % radialSegments;
                 triangles[triangleIndex++] = 0;
-                triangles[triangleIndex++] = 1 + segment;
                 triangles[triangleIndex++] = 1 + next;
+                triangles[triangleIndex++] = 1 + segment;
             }
 
             // Join each remaining pair of rings with quads.
@@ -133,11 +133,11 @@ namespace Nexoria.World
                     int d = outerStart + next;
 
                     triangles[triangleIndex++] = a;
-                    triangles[triangleIndex++] = c;
-                    triangles[triangleIndex++] = b;
                     triangles[triangleIndex++] = b;
                     triangles[triangleIndex++] = c;
+                    triangles[triangleIndex++] = b;
                     triangles[triangleIndex++] = d;
+                    triangles[triangleIndex++] = c;
                 }
             }
 
