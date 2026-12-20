@@ -196,6 +196,14 @@ namespace Nexoria.World
                     DestroyImmediate(existing.gameObject);
             }
 
+            if (generatedMesh != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(generatedMesh);
+                else
+                    DestroyImmediate(generatedMesh);
+            }
+
             generatedSurface = null;
             generatedMesh = null;
         }
