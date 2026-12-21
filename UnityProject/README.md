@@ -19,7 +19,7 @@ This folder contains C# source for the bootstrap and Aurelis District 1 graybox.
 3. Create a new 3D project. Copy `Assets/_NEXORIA` from this scaffold into the project's Assets folder.
 4. Let Unity generate its project settings and package files. Resolve all compilation errors before scene assembly.
 5. Create `Bootstrap` and `Aurelis_District_1_Graybox` scenes. The bootstrap is a startup scene; the district is the playable graybox scene described in Piece 15.
-6. In Bootstrap, create a GameObject named GameBootstrap and attach the GameBootstrap component. In its Inspector, set **First Scene Name** to `Aurelis_District_1_Graybox`. The source default remains `Aurelis_Graybox`, so this override is required until the source default is deliberately updated.
+6. In Bootstrap, create a GameObject named GameBootstrap and attach the GameBootstrap component. In its Inspector, verify **First Scene Name** to `Aurelis_District_1_Graybox`. The source default now matches this scene name; verify the Inspector value on existing components.
 7. Add both scenes to the build scene list, Bootstrap first. Follow Piece 15 to assemble the district.
 8. Save scenes and check the Console.
 
