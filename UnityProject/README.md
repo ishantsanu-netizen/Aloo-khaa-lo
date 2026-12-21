@@ -1,53 +1,35 @@
 # NEXORIA Unity Project Shell
 
-**Status:** Initial source scaffold — not yet an opened or tested Unity project.
+**Status:** Source scaffold; not yet opened, compiled or tested in Unity.
 
-This folder contains the first Unity C# source files and setup instructions. It is not a complete Unity project yet: generated project settings, package resolution, scenes, assets, and Android builds must be created and verified in the Unity Editor.
+This folder contains C# source for the bootstrap and Aurelis District 1 graybox. It is not a complete Unity project. Project settings, packages, scenes and Android builds still require a supported Unity Editor.
 
-## Included source
+## Source inventory
 
-- `Assets/_NEXORIA/Scripts/Core/GameBootstrap.cs` — startup component for the Bootstrap scene.
-- `Assets/_NEXORIA/Scripts/Core/SceneFlow.cs` — small asynchronous scene-loading helper.
+- `Assets/_NEXORIA/Scripts/Core/`: GameBootstrap and SceneFlow.
+- `Assets/_NEXORIA/Scripts/World/`: procedural generators for Aurelis terrain, river, crossing, industrial route and landmarks.
+- See [final integration package](../docs/AURELIS_DISTRICT_1_GRAYBOX_FINAL_INTEGRATION_PIECE_15.md) for the complete Pieces 1–14 inventory and assembly order.
+- See [source audit](../docs/AURELIS_GRAYBOX_SOURCE_AUDIT_AND_VALIDATION_STATUS.md) for checks and remaining validation.
+- See [Android-only workflow](../docs/ANDROID_ONLY_WORKFLOW.md) for phone-first limitations.
 
 ## Create the Unity project
 
-1. On a compatible computer, install Unity Hub and a Unity Editor release that is currently supported for Android development.
-2. Install the matching Android Build Support module, including the SDK, NDK, and OpenJDK components offered by that Unity Editor release.
-3. Create a new 3D project. Keep the exact Editor version recorded in the repository once selected.
-4. Copy the `Assets/_NEXORIA` folder from this scaffold into the new project's `Assets` folder.
-5. Create two scenes:
-   - `Bootstrap`
-   - `Aurelis_Graybox`
-6. In the Bootstrap scene, create an empty GameObject named `GameBootstrap` and attach the `GameBootstrap` component.
-7. Add both scenes to the project's scene list in Build Settings / Build Profiles. Put `Bootstrap` first.
-8. Save the scenes and open the project again to check for compiler errors.
+1. On a supported computer, install Unity Hub and a compatible Unity Editor release. Record the selected version.
+2. Install matching Android Build Support, SDK, NDK and OpenJDK components.
+3. Create a new 3D project. Copy `Assets/_NEXORIA` from this scaffold into the project's Assets folder.
+4. Let Unity generate its project settings and package files. Resolve all compilation errors before scene assembly.
+5. Create `Bootstrap` and `Aurelis_District_1_Graybox` scenes. The bootstrap is a startup scene; the district is the playable graybox scene described in Piece 15.
+6. In Bootstrap, create a GameObject named GameBootstrap and attach the GameBootstrap component. In its Inspector, set **First Scene Name** to `Aurelis_District_1_Graybox`. The source default remains `Aurelis_Graybox`, so this override is required until the source default is deliberately updated.
+7. Add both scenes to the build scene list, Bootstrap first. Follow Piece 15 to assemble the district.
+8. Save scenes and check the Console.
 
-## First smoke test
+## Validation
 
-- Press Play with Bootstrap as the active scene.
-- Confirm that the game changes to Aurelis_Graybox.
-- Confirm that the Console has no NEXORIA errors.
-- Build a development APK only after Android Build Support is installed and configured.
-- Install and test on the target Android device before setting performance claims.
-
-## Initial folder layout
-
-```text
-Assets/
-  _NEXORIA/
-    Art/
-    Audio/
-    Prefabs/
-    Scenes/
-    Scripts/
-      Core/
-    ScriptableObjects/
-    Settings/
-    Tests/
-```
-
-Create additional folders as their systems are implemented. Do not add empty placeholder frameworks or unnecessary packages.
+- Press Play with Bootstrap active; verify transition to the district scene.
+- Inspect geometry, materials, alignment and collision in the Editor.
+- Follow the four validation gates in Piece 15, including an Android development APK and Poco C55 profiling.
+- Source-level review is not a substitute for Unity compilation or device testing.
 
 ## Important
 
-The current repository scaffold does not include Unity's generated `ProjectSettings`, `Packages`, scene files, or a compiled APK. Do not treat this source scaffold as a playable build. The Editor version and graphics pipeline remain unpinned until verified against the actual development environment and target device.
+No Unity-generated ProjectSettings, Packages, scene files or compiled APK are included yet. Editor version and graphics pipeline remain unpinned until verified against the development environment and target device. Do not treat this scaffold as a playable build.
