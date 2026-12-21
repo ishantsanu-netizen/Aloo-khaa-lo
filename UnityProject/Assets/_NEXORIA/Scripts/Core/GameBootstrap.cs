@@ -10,7 +10,7 @@ namespace Nexoria.Core
     [DisallowMultipleComponent]
     public sealed class GameBootstrap : MonoBehaviour
     {
-        [SerializeField] private string firstSceneName = "Aurelis_Graybox";
+        [SerializeField] private string firstSceneName = "Aurelis_District_1_Graybox";
 
         private void Start()
         {
