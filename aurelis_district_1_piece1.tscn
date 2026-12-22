@@ -1,0 +1,335 @@
+[gd_scene load_steps=22 format=3 uid="uid://7rpkhapufxsa"]
+
+[ext_resource type="Script" path="res://scripts/game.gd" id="1_game"]
+[ext_resource type="Script" path="res://scripts/player.gd" id="2_player"]
+[ext_resource type="Script" path="res://scripts/camera_follow.gd" id="3_camera"]
+[ext_resource type="Script" path="res://scripts/shard.gd" id="4_shard"]
+[ext_resource type="Script" path="res://scripts/virtual_joystick.gd" id="5_joystick"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.16, 0.25, 0.45, 1)
+sky_horizon_color = Color(0.6, 0.72, 0.88, 1)
+ground_bottom_color = Color(0.08, 0.11, 0.16, 1)
+ground_horizon_color = Color(0.6, 0.72, 0.88, 1)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 3
+ambient_light_energy = 0.6
+tonemap_mode = 2
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.27, 0.44, 0.26, 1)
+roughness = 0.95
+
+[sub_resource type="PlaneMesh" id="Mesh_ground"]
+material = SubResource("Mat_ground")
+size = Vector2(200, 200)
+
+[sub_resource type="BoxShape3D" id="Shape_ground"]
+size = Vector3(200, 2, 200)
+
+[sub_resource type="StandardMaterial3D" id="Mat_pillar"]
+albedo_color = Color(0.24, 0.3, 0.4, 1)
+metallic = 0.5
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="Mesh_pillar"]
+material = SubResource("Mat_pillar")
+top_radius = 2.4
+bottom_radius = 3.2
+height = 22.0
+radial_segments = 16
+
+[sub_resource type="CylinderShape3D" id="Shape_pillar"]
+height = 22.0
+radius = 3.0
+
+[sub_resource type="StandardMaterial3D" id="Mat_shard"]
+albedo_color = Color(1, 0.8, 0.28, 1)
+emission_enabled = true
+emission = Color(1, 0.72, 0.2, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="PrismMesh" id="Mesh_shard"]
+material = SubResource("Mat_shard")
+size = Vector3(0.85, 1.4, 0.85)
+
+[sub_resource type="SphereShape3D" id="Shape_shard"]
+radius = 1.1
+
+[sub_resource type="SphereMesh" id="Mesh_beacon"]
+material = SubResource("Mat_shard")
+radius = 1.1
+height = 2.2
+radial_segments = 16
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="Mat_player"]
+albedo_color = Color(0.55, 0.9, 1, 1)
+roughness = 0.3
+emission_enabled = true
+emission = Color(0.1, 0.5, 0.8, 1)
+emission_energy_multiplier = 0.4
+
+[sub_resource type="CapsuleMesh" id="Mesh_player"]
+material = SubResource("Mat_player")
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="Shape_player"]
+radius = 0.4
+height = 1.8
+
+[node name="AurelisDistrict1" type="Node3D"]
+script = ExtResource("1_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, 0.469846, -0.32899, 0, 0.573576, 0.819152, 0.573576, -0.67101, 0.469846, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("Shape_ground")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+mesh = SubResource("Mesh_ground")
+
+[node name="Player" type="CharacterBody3D" parent="." groups=["player"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 10)
+script = ExtResource("2_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("Shape_player")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("Mesh_player")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.826227, 0.563337, 0, -0.563337, 0.826227, 0, 17.1, 32)
+script = ExtResource("3_camera")
+target_path = NodePath("../Player")
+
+[node name="Pillars" type="Node3D" parent="."]
+
+[node name="Pillar1" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 11, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillars/Pillar1"]
+mesh = SubResource("Mesh_pillar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillars/Pillar1"]
+shape = SubResource("Shape_pillar")
+
+[node name="Beacon" type="MeshInstance3D" parent="Pillars/Pillar1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.9, 0)
+mesh = SubResource("Mesh_beacon")
+
+[node name="Pillar2" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 11, 30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillars/Pillar2"]
+mesh = SubResource("Mesh_pillar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillars/Pillar2"]
+shape = SubResource("Shape_pillar")
+
+[node name="Beacon" type="MeshInstance3D" parent="Pillars/Pillar2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.9, 0)
+mesh = SubResource("Mesh_beacon")
+
+[node name="Pillar3" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 11, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillars/Pillar3"]
+mesh = SubResource("Mesh_pillar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillars/Pillar3"]
+shape = SubResource("Shape_pillar")
+
+[node name="Beacon" type="MeshInstance3D" parent="Pillars/Pillar3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.9, 0)
+mesh = SubResource("Mesh_beacon")
+
+[node name="Pillar4" type="StaticBody3D" parent="Pillars"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 11, -30)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Pillars/Pillar4"]
+mesh = SubResource("Mesh_pillar")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Pillars/Pillar4"]
+shape = SubResource("Shape_pillar")
+
+[node name="Beacon" type="MeshInstance3D" parent="Pillars/Pillar4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11.9, 0)
+mesh = SubResource("Mesh_beacon")
+
+[node name="Shards" type="Node3D" parent="."]
+
+[node name="Shard1" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 1.4, -6)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard1"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard1"]
+mesh = SubResource("Mesh_shard")
+
+[node name="Shard2" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.4, -10)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard2"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard2"]
+mesh = SubResource("Mesh_shard")
+
+[node name="Shard3" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 1.4, -16)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard3"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard3"]
+mesh = SubResource("Mesh_shard")
+
+[node name="Shard4" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -16, 1.4, -2)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard4"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard4"]
+mesh = SubResource("Mesh_shard")
+
+[node name="Shard5" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.4, -20)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard5"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard5"]
+mesh = SubResource("Mesh_shard")
+
+[node name="Shard6" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.4, 6)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard6"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard6"]
+mesh = SubResource("Mesh_shard")
+
+[node name="Shard7" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 1.4, 6)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard7"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard7"]
+mesh = SubResource("Mesh_shard")
+
+[node name="Shard8" type="Area3D" parent="Shards" groups=["shards"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -28)
+script = ExtResource("4_shard")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Shards/Shard8"]
+shape = SubResource("Shape_shard")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Shards/Shard8"]
+mesh = SubResource("Mesh_shard")
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="StatusBg" type="ColorRect" parent="HUD"]
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 660.0
+offset_bottom = 118.0
+color = Color(0.02, 0.05, 0.1, 0.55)
+
+[node name="Status" type="Label" parent="HUD"]
+offset_left = 28.0
+offset_top = 18.0
+offset_right = 700.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0.85, 0.95, 1, 1)
+theme_override_colors/font_outline_color = Color(0.02, 0.05, 0.1, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 30
+text = "AURELIS DISTRICT 1 - TRIAL V1
+Quantum Shards: 0 / 8"
+
+[node name="WinPanel" type="ColorRect" parent="HUD"]
+visible = false
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.05, 0.1, 0.78)
+
+[node name="Title" type="Label" parent="HUD/WinPanel"]
+anchor_right = 1.0
+anchor_top = 0.26
+anchor_bottom = 0.4
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.42, 1)
+theme_override_colors/font_outline_color = Color(0.05, 0.03, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 72
+text = "DISTRICT RESTORED"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Subtitle" type="Label" parent="HUD/WinPanel"]
+anchor_right = 1.0
+anchor_top = 0.41
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.8, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 30
+text = "Aurelis District 1 - Trial V1 complete"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ReplayButton" type="Button" parent="HUD/WinPanel"]
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_top = 0.58
+anchor_bottom = 0.58
+offset_left = -160.0
+offset_top = -36.0
+offset_right = 160.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 32
+text = "Play again"
+
+[node name="Joystick" type="Control" parent="HUD"]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = -40.0
+grow_vertical = 0
+script = ExtResource("5_joystick")

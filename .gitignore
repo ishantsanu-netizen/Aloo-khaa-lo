@@ -29,3 +29,7 @@ sysinfo.txt
 *.stackdump
 
 # Keep intentional project settings and package manifests tracked.
+
+# Godot 4 generated files
+.godot/
+/android/
