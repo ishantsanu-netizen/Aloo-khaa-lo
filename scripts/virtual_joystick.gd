@@ -38,6 +38,16 @@ func _release() -> void:
 	queue_redraw()
 
 func _draw() -> void:
-	draw_circle(_center, _radius + 8.0, Color(0.05, 0.1, 0.15, 0.5))
-	draw_arc(_center, _radius, 0.0, TAU, 48, Color(0.3, 0.9, 1.0, 0.8), 4.0, true)
-	draw_circle(_center + _knob, _radius * 0.42, Color(0.35, 0.9, 1.0, 0.85))
+	var active_color := Color(1.0, 0.58, 0.18, 0.95) if _pressed else Color(0.30, 0.86, 1.0, 0.9)
+	draw_circle(_center, _radius + 14.0, Color(0.03, 0.055, 0.09, 0.42))
+	draw_circle(_center, _radius, Color(0.05, 0.085, 0.13, 0.35))
+	draw_arc(_center, _radius, 0.0, TAU, 56, Color(0.30, 0.86, 1.0, 0.85), 4.0, true)
+	draw_arc(_center, _radius * 0.70, 0.0, TAU, 40, Color(0.30, 0.86, 1.0, 0.30), 2.0, true)
+	for i in 8:
+		var a := float(i) * TAU / 8.0
+		var dir := Vector2(cos(a), sin(a))
+		draw_line(_center + dir * (_radius - 14.0), _center + dir * (_radius + 2.0), Color(0.86, 0.90, 0.95, 0.65), 3.0, true)
+	draw_circle(_center + _knob, _radius * 0.46, Color(0.03, 0.055, 0.09, 0.88))
+	draw_arc(_center + _knob, _radius * 0.46, 0.0, TAU, 40, active_color, 4.0, true)
+	draw_circle(_center + _knob, _radius * 0.22, active_color)
+	draw_circle(_center + _knob, _radius * 0.08, Color(0.95, 0.98, 1.0, 0.95))
